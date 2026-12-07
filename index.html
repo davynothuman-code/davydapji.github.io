@@ -213,6 +213,12 @@
         </div>
     </footer>
 
+    <!-- TOMBOL KEMBALI KE ATAS -->
+    <button id="backToTop" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Kembali ke atas"
+        class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-brand-red text-white shadow-lg shadow-brand-red/40 flex items-center justify-center opacity-0 pointer-events-none translate-y-4 transition-all duration-300 hover:bg-brand-redlight">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
     <!-- MODAL DETAIL PAHLAWAN -->
     <div id="heroModal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
         <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl transform transition-all my-8 relative flex flex-col max-h-[90vh]">
@@ -611,6 +617,15 @@
                 closeModal();
             }
         });
+
+        // Tombol kembali ke atas
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            const show = window.scrollY > 400;
+            backToTop.classList.toggle('opacity-0', !show);
+            backToTop.classList.toggle('pointer-events-none', !show);
+            backToTop.classList.toggle('translate-y-4', !show);
+        }, { passive: true });
 
         // Render awal saat halaman dibuka
         renderHeroes(heroes);
