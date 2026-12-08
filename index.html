@@ -221,7 +221,7 @@
 
     <!-- MODAL DETAIL PAHLAWAN -->
     <div id="heroModal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-        <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl transform transition-all my-8 relative flex flex-col max-h-[90vh]">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl transform transition-all my-8 relative flex flex-col max-h-[90vh]">
             
             <!-- Close Button -->
             <button onclick="closeModal()" aria-label="Tutup" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/60 text-white hover:bg-brand-red flex items-center justify-center transition-colors backdrop-blur-md">
@@ -231,10 +231,9 @@
             <!-- Modal Content (Scrollable) -->
             <div id="modalScroll" class="overflow-y-auto flex-grow min-h-0">
 
-                <!-- Foto utuh -->
-                <div class="relative h-[55vh] overflow-hidden bg-slate-900">
-                    <img id="modalImgBg" src="" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-50">
-                    <img id="modalImg" src="" alt="Foto Pahlawan" class="relative w-full h-full object-contain">
+                <!-- Foto penuh sampai tepi -->
+                <div class="aspect-[4/5] overflow-hidden bg-slate-200">
+                    <img id="modalImg" src="" alt="Foto Pahlawan" class="w-full h-full object-cover">
                 </div>
 
                 <!-- Nama & Peran -->
@@ -242,7 +241,7 @@
                     <span id="modalCategory" class="px-3 py-1 bg-brand-gold/90 text-slate-900 text-xs font-bold uppercase rounded-full tracking-wider mb-2 inline-block">
                         Kategori
                     </span>
-                    <h2 id="modalName" class="font-serif text-2xl sm:text-4xl font-bold">Nama Pahlawan</h2>
+                    <h2 id="modalName" class="font-serif text-2xl sm:text-3xl font-bold">Nama Pahlawan</h2>
                     <p id="modalRole" class="text-sm sm:text-base text-slate-300 font-medium mt-1">Peran Utama</p>
                 </div>
 
@@ -489,6 +488,12 @@
             }
         ];
 
+        // Posisi fokus foto. Default: tengah-atas (area wajah).
+        // Kalau ada wajah terpotong, tambahkan di data pahlawan, mis. imagePosition: '30% top'
+        function photoPosition(hero) {
+            return hero.imagePosition || 'center top';
+        }
+
         // Render Daftar Pahlawan ke dalam Menu Mobile
         function renderMobileHeroList() {
             const listContainer = document.getElementById('mobileHeroList');
@@ -531,9 +536,8 @@
             noResults.classList.add('hidden');
             grid.innerHTML = data.map(hero => `
                 <div class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group transform hover:-translate-y-1">
-                    <div class="relative h-96 overflow-hidden bg-slate-900">
-                        <img src="${hero.image}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-50">
-                        <img src="${hero.image}" alt="${hero.name}" class="relative w-full h-full object-contain">
+                    <div class="relative aspect-[4/5] overflow-hidden bg-slate-200">
+                        <img src="${hero.image}" alt="${hero.name}" style="object-position: ${photoPosition(hero)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         <span class="absolute top-4 left-4 px-3 py-1 bg-white/90 backdrop-blur-md text-slate-900 text-xs font-bold rounded-full shadow-sm">
                             ${hero.categoryLabel}
                         </span>
@@ -609,8 +613,9 @@
             const hero = heroes.find(h => h.id === id);
             if (!hero) return;
 
-            document.getElementById('modalImg').src = hero.image;
-            document.getElementById('modalImgBg').src = hero.image;
+            const modalImg = document.getElementById('modalImg');
+            modalImg.src = hero.image;
+            modalImg.style.objectPosition = photoPosition(hero);
             document.getElementById('modalName').textContent = hero.name;
             document.getElementById('modalRole').textContent = hero.role;
             document.getElementById('modalCategory').textContent = hero.categoryLabel;
